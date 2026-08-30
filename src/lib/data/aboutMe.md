@@ -5,7 +5,7 @@ technical innovation.
 
 <br/>
 
-I enjoy building software that delivers great user experiences, solves real-world problems, and is architected cleanly.
+I enjoy building software that is architected cleanly, delivers great user experiences, and solves real-world problems.
 
 <br />
 
