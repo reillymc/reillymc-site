@@ -14,7 +14,7 @@
 			<slot />
 		</div>
 		<footer class="py-4 text-center">
-			© <a href="/about">{Details.fullName}</a> 2025
+			© <a href="/about">{Details.fullName}</a> 2026
 		</footer>
 	</div>
 </TooltipProvider>
