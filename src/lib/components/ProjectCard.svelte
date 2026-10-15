@@ -6,7 +6,8 @@
 	import { AvatarFallback } from "./ui/avatar";
 	import AvatarImage from "./ui/avatar/avatar-image.svelte";
 	import Avatar from "./ui/avatar/avatar.svelte";
-	import { CardHeader } from "./ui/card";
+	import { Button } from "./ui/button";
+	import { CardFooter, CardHeader } from "./ui/card";
 	import CardContent from "./ui/card/card-content.svelte";
 	import CardTitle from "./ui/card/card-title.svelte";
 	import Card from "./ui/card/card.svelte";
@@ -46,7 +47,7 @@
 			{/each}
 		</div>
 	</CardContent>
-	<!-- <CardFooter>
-		<Button href={`/projects/${project.slug}`}>See more</Button>
-	</CardFooter> -->
+	<CardFooter class="flex flex-row justify-end" >
+		<Button variant="link" href={`/projects/${project.slug}`}>See more</Button>
+	</CardFooter>
 </Card>
