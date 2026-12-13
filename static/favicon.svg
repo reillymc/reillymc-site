@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+	<style>
+		.favicon-bg {
+			fill: #0c0a09;
+		}
+		.favicon-fg {
+			fill: #fafaf9;
+		}
+		@media (prefers-color-scheme: dark) {
+			.favicon-bg {
+				fill: #ffffff;
+			}
+			.favicon-fg {
+				fill: #0c0a09;
+			}
+		}
+	</style>
+	<rect class="favicon-bg" width="48" height="48" rx="8" />
+	<g class="favicon-fg" transform="translate(8 8)">
+		<path d="M 8 1 Q 18 0 18 8 Q 18 16 8 15 A 1 1 0 0 1 8 11 Q 14 12 14 8 Q 14 4 8 5 A 1 1 0 0 1 8 1 M 1 2 A 1 1 0 0 1 5 2 L 5 30 A 1 1 0 0 1 1 30 L 1 2 M 8 16 Q 18 15 18 25 L 18 30 A 1 1 0 0 1 14 30 L 14 25 Q 14 19 8 20 A 1 1 0 0 1 8 16" />
+		<path d="M 11 24 L 11 29 A 1 1 0 0 1 9 29 L 9 24 A 1 1 0 0 1 11 24" />
+	</g>
+</svg>
