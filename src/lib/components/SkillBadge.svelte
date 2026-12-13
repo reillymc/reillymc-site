@@ -8,13 +8,15 @@
 
 <Tooltip delayDuration={100}>
 	<TooltipTrigger class="group">
-		<Button size="icon" variant="outline">
-			<img
-				class="size-[18px] grayscale-[0.75] group-hover:grayscale-0"
-				src={skill.icon}
-				alt={skill.name}
-			/>
-		</Button>
+		{#snippet child({ props })}
+			<Button {...props} size="icon" variant="outline">
+				<img
+					class="size-[18px] grayscale-[0.75] group-hover:grayscale-0"
+					src={skill.icon}
+					alt={skill.name}
+				/>
+			</Button>
+		{/snippet}
 	</TooltipTrigger>
 	<TooltipContent>{skill.name}</TooltipContent>
 </Tooltip>

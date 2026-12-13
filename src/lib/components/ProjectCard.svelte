@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ProjectIcons } from "$lib/assets";
 	import type { Project } from "$lib/data/projects";
-	import ButtonLink from "./ButtonLink.svelte";
+	import ProjectLinks from "./ProjectLinks.svelte";
 	import SkillBadge from "./SkillBadge.svelte";
 	import { AvatarFallback } from "./ui/avatar";
 	import AvatarImage from "./ui/avatar/avatar-image.svelte";
@@ -29,9 +29,7 @@
 				{project.name}
 			</CardTitle>
 
-			{#each project.links as link (link.href)}
-				<ButtonLink {link} />
-			{/each}
+			<ProjectLinks links={project.links} />
 		</div>
 		<Separator />
 	</CardHeader>
@@ -47,7 +45,7 @@
 			{/each}
 		</div>
 	</CardContent>
-	<CardFooter class="flex flex-row justify-end" >
+	<CardFooter class="flex flex-row justify-end">
 		<Button variant="link" href={`/projects/${project.slug}`}>See more</Button>
 	</CardFooter>
 </Card>

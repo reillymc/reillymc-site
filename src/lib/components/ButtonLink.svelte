@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from "$lib/components/ui/button/button.svelte";
+	import { buttonVariants } from "$lib/components/ui/button";
 	import { Tooltip, TooltipContent, TooltipTrigger } from "$lib/components/ui/tooltip";
 	import type { Link } from "$lib/types";
 	import { LinkIcon } from "@lucide/svelte";
@@ -8,19 +8,27 @@
 	const { label, href, icon: CustomLinkIcon } = link;
 </script>
 
-<a {href} target="_blank">
-	<Tooltip delayDuration={300}>
-		<TooltipTrigger>
-			<Button size="icon" variant="outline">
+<Tooltip delayDuration={300}>
+	<TooltipTrigger>
+		{#snippet child({ props })}
+			<a
+				{...props}
+				type={undefined}
+				{href}
+				target="_blank"
+				rel="noreferrer"
+				aria-label={label}
+				class={buttonVariants({ size: "icon", variant: "outline" })}
+			>
 				{#if CustomLinkIcon != undefined}
 					<CustomLinkIcon />
 				{:else}
 					<LinkIcon />
 				{/if}
-			</Button>
-		</TooltipTrigger>
-		<TooltipContent>
-			{label}
-		</TooltipContent>
-	</Tooltip>
-</a>
+			</a>
+		{/snippet}
+	</TooltipTrigger>
+	<TooltipContent>
+		{label}
+	</TooltipContent>
+</Tooltip>
