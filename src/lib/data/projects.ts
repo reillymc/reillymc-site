@@ -108,8 +108,7 @@ export const myProjects: Array<Project> = [
 	{
 		slug: "nix-config",
 		color: "#5277c3",
-		description:
-			"A declarative multi-host NixOS configuration for Linux computers",
+		description: "A declarative multi-host NixOS configuration for Linux computers",
 		links: [],
 		logo: SkillIcons.nix,
 		name: "Nix-Config",
