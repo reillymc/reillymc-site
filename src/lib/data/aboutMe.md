@@ -21,8 +21,4 @@ In backend development, I’ve primarily used .NET (C#) professionally. I have u
 
 <br />
 
----
-
-<br />
-
-I’m a strong proponent of open source and am actively working to contribute more where I can. Examples of projects I have made contributions to include [Navidrome](https://github.com/navidrome/navidrome) and [Amperfy](https://github.com/BLeeEZ/amperfy).
+I’m a strong proponent of open source, Linux, and self-hosting. My own systems run on NixOS, kept fully declarative, alongside a Docker-based homelab for the services I depend on. I value software that can be owned, inspected, and customised, and I try to contribute back to the projects I use where I can.

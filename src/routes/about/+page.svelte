@@ -1,5 +1,4 @@
 <script>
-	import Separator from "$lib/components/ui/separator/separator.svelte";
 	import aboutMe from "$lib/data/aboutMe.md?raw";
 	import { Details } from "$lib/data/details";
 	import { mySkills } from "$lib/data/skills";
@@ -14,7 +13,7 @@
 	<main>
 		<h1>About</h1>
 		<Markdown source={aboutMe} />
-		<Separator class="mt-4" />
+		<br />
 		{#each mySkills as skillGroup (skillGroup.name)}
 			<h2>{skillGroup.name}</h2>
 			{#if skillGroup.description}

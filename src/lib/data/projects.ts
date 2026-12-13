@@ -100,6 +100,22 @@ export const myProjects: Array<Project> = [
 			Skills.aws,
 		],
 		type: "Mobile / Web and Backend API",
+		details: [
+			md(() => import("./projects/lamington-frontend.md?raw")),
+			md(() => import("./projects/lamington-server.md?raw")),
+		],
+	},
+	{
+		slug: "nix-config",
+		color: "#5277c3",
+		description:
+			"A declarative multi-host NixOS configuration for Linux computers",
+		links: [],
+		logo: SkillIcons.nix,
+		name: "Nix-Config",
+		skills: [Skills.nix, Skills.linux],
+		type: "System Configuration",
+		details: [md(() => import("./projects/nix-config.md?raw"))],
 	},
 	{
 		slug: "groundsman",
