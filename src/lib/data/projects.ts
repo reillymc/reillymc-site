@@ -1,6 +1,7 @@
-import { ProjectIcons } from "$lib/assets";
-import type { Image, Link } from "$lib/types";
-import { Apple, Github, Lock } from "@lucide/svelte";
+import { ProjectIcons, SkillIcons } from "$lib/assets";
+import type { Image, ProjectLink } from "$lib/types";
+import { Github, Lock } from "@lucide/svelte";
+import { SiAppstore } from "@icons-pack/svelte-simple-icons";
 import { Skills, type Skill } from "./skills";
 
 export interface Item<S extends string = string> {
@@ -11,11 +12,19 @@ export interface Item<S extends string = string> {
 	screenshots?: Array<Image>;
 }
 
+export type MarkdownLoader = () => Promise<string>;
+
+const md =
+	(loader: () => Promise<{ default: string }>): MarkdownLoader =>
+	() =>
+		loader().then((module) => module.default);
+
 export interface Project<S extends string = string> extends Item<S> {
-	links: Array<Link>;
+	links: Array<ProjectLink>;
 	color: string;
 	type: string;
 	skills: Array<Skill>;
+	details?: Array<MarkdownLoader>;
 }
 
 export const myProjects: Array<Project> = [
@@ -26,19 +35,23 @@ export const myProjects: Array<Project> = [
 			"A movie and TV journal to rate and organise watch history and track upcoming releases",
 		links: [
 			{
-				href: "https://github.com/reillymc/Framerate",
+				label: "Repositories",
 				icon: Github,
-				label: "Frontend Repository",
-			},
-			{
-				href: "https://github.com/reillymc/Framerate-Backend",
-				icon: Github,
-				label: "Backend Repository",
+				links: [
+					{
+						href: "https://github.com/reillymc/Framerate",
+						label: "Frontend Repository",
+					},
+					{
+						href: "https://github.com/reillymc/Framerate-Backend",
+						label: "Backend Repository",
+					},
+				],
 			},
 			{
 				href: "https://apps.apple.com/us/app/framerate/id6741703626",
 				label: "App Store",
-				icon: Apple,
+				icon: SiAppstore,
 			},
 		],
 		logo: ProjectIcons.framerate,
@@ -52,6 +65,10 @@ export const myProjects: Array<Project> = [
 			Skills.aws,
 		],
 		type: "Mobile / Web and Backend API",
+		details: [
+			md(() => import("./projects/framerate-frontend.md?raw")),
+			md(() => import("./projects/framerate-backend.md?raw")),
+		],
 	},
 	{
 		slug: "lamington",
@@ -98,13 +115,14 @@ export const myProjects: Array<Project> = [
 			{
 				href: "https://apps.apple.com/us/app/groundsman/id1454150064",
 				label: "App Store",
-				icon: Apple,
+				icon: SiAppstore,
 			},
 		],
 		logo: ProjectIcons.groundsman,
 		name: "Groundsman",
 		skills: [Skills.csharp, Skills.sqlite, Skills.xamarin],
 		type: "Mobile App (iOS / Android)",
+		details: [md(() => import("./projects/groundsman.md?raw"))],
 	},
 	{
 		slug: "project-unleaded",
@@ -122,6 +140,7 @@ export const myProjects: Array<Project> = [
 		skills: [Skills.swift],
 		type: "Mobile App (iOS)",
 		screenshots: [],
+		details: [md(() => import("./projects/project-unleaded.md?raw"))],
 	},
 	{
 		slug: "react-native-components",
@@ -144,6 +163,7 @@ export const myProjects: Array<Project> = [
 		skills: [Skills.reactNative, Skills.typescript, Skills.githubActions],
 		type: "Component Library",
 		screenshots: [],
+		details: [md(() => import("./projects/react-native-components.md?raw"))],
 	},
 	{
 		slug: "portfolio-website",
@@ -160,5 +180,6 @@ export const myProjects: Array<Project> = [
 		name: "Portfolio Website",
 		skills: [Skills.svelte, Skills.typescript, Skills.html, Skills.css, Skills.aws],
 		type: "Website",
+		details: [md(() => import("./projects/portfolio-website.md?raw"))],
 	},
 ];

@@ -1,15 +1,17 @@
 import { error } from "@sveltejs/kit";
-import { projectMarkdownBySlug } from "$lib/data/projectContent";
 import { myProjects } from "$lib/data/projects";
 
+export const entries = () => myProjects.map((project) => ({ slug: project.slug }));
 
-export function load({ params }) {
+export async function load({ params }) {
 	const project = myProjects.find((candidate) => candidate.slug === params.slug);
-	const content = projectMarkdownBySlug[params.slug];
 
-	if (!project || content === undefined) {
+	if (!project) {
 		error(404, "Project not found");
 	}
 
-	return { project, content };
+	const { details, ...projectData } = project;
+	const columns = await Promise.all((details ?? []).map((loadDetails) => loadDetails()));
+
+	return { project: projectData, columns };
 }

@@ -6,6 +6,14 @@ export interface Link {
 	icon?: Component;
 }
 
+export interface LinkMenu {
+	label: string;
+	icon?: Component;
+	links: Array<Link>;
+}
+
+export type ProjectLink = Link | LinkMenu;
+
 export interface Image {
 	src: string;
 	caption?: string;

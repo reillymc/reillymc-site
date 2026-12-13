@@ -56,8 +56,6 @@ export const mySkills: MySkills = [
 			Skills.javascript,
 			Skills.html,
 			Skills.css,
-			Skills.less,
-			Skills.mysql,
 			Skills.postgres,
 			Skills.playwright,
 			Skills.docker,
@@ -78,6 +76,7 @@ export const mySkills: MySkills = [
 			Skills.bun,
 			Skills.xamarin,
 			Skills.sass,
+			Skills.mysql,
 		],
 	},
 ];

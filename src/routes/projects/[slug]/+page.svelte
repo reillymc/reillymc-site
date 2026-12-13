@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Markdown from "@magidoc/plugin-svelte-marked";
-	import ButtonLink from "$lib/components/ButtonLink.svelte";
+	import ProjectLinks from "$lib/components/ProjectLinks.svelte";
 	import SkillBadge from "$lib/components/SkillBadge.svelte";
 	import AvatarImage from "$lib/components/ui/avatar/avatar-image.svelte";
 	import Avatar from "$lib/components/ui/avatar/avatar.svelte";
@@ -30,9 +30,7 @@
 					<h1>{data.project.name}</h1>
 				</div>
 				<div class="flex flex-row items-center gap-2">
-					{#each data.project.links as link (link.href)}
-					<ButtonLink {link} />
-					{/each}
+					<ProjectLinks links={data.project.links} />
 				</div>
 			</div>
 			<p class="italic">{data.project.type}</p>
@@ -44,8 +42,18 @@
 			</div>
 			<Separator />
 		</header>
-		<div class="mt-4">
-			<Markdown source={data.content} />
-		</div>
+		{#if data.columns.length > 1}
+			<div class="mt-4 grid gap-8 md:grid-cols-2">
+				{#each data.columns as column, index (index)}
+					<div class={index > 0 ? "md:border-border md:border-l md:pl-8" : ""}>
+						<Markdown source={column} />
+					</div>
+				{/each}
+			</div>
+		{:else if data.columns.length === 1}
+			<div class="mt-4">
+				<Markdown source={data.columns[0]} />
+			</div>
+		{/if}
 	</main>
 </div>
