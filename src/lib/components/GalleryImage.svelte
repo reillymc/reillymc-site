@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Image } from "$lib/data/projects";
+	import type { Image } from "$lib/types";
 
 	const { image }: { image: Image } = $props();
 </script>
